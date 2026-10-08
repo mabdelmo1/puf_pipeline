@@ -1,0 +1,4 @@
+protein_id	has_domain_evidence	number_of_matches	number_of_unique_signatures	number_of_signature_databases	number_of_interpro_entries	max_signature_coverage	signature_databases	interpro_accessions	interpro_descriptions
+05_06619	True	3	3	3	3	97.81659388646288	PANTHER;Pfam;SUPERFAMILY	IPR000073;IPR029058;IPR051321	Alpha/Beta hydrolase fold;Alpha/beta hydrolase fold-1;Polyhydroxyalkanoate Synthase
+TEST_LYSOZYME	True	21	11	10	4	96.5986394557823	CDD;FunFam;Gene3D;PANTHER;PRINTS;Pfam;ProSitePatterns;ProSiteProfiles;SMART;SUPERFAMILY	IPR000974;IPR001916;IPR019799;IPR023346	Glycoside hydrolase family 22 domain;Glycoside hydrolase, family 22;Glycoside hydrolase, family 22, lysozyme;Lysozyme-like domain superfamily
+TEST_NOHIT	False	0	0	0	0	NA	NA	NA	NA

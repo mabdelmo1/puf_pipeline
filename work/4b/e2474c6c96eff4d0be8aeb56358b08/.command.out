@@ -1,0 +1,20 @@
+======================================
+PUF Pipeline - Domain Summary
+Node: clr0731
+Input FASTA: multi_protein_test.fasta
+InterProScan results: interproscan_results.tsv
+======================================
+PUF Pipeline - Domain Summary
+=============================
+Input FASTA: multi_protein_test.fasta
+InterProScan results: interproscan_results.tsv
+Output: domain_summary.tsv
+Proteins in FASTA: 3
+InterProScan matches parsed: 24
+Protein summaries created: 3
+Proteins with domain evidence: 2
+Proteins without reported domain evidence: 1
+Domain summary complete.
+======================================
+Domain summary complete
+======================================

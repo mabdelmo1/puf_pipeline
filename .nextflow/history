@@ -1,0 +1,7 @@
+2026-09-16 11:05:56	2.1s	irreverent_lamarr	OK	8d4e1092eb4f008f5493977b3a06be42	24f82ab7-9004-47d8-850a-c304697edfc6	nextflow run main.nf
+2026-09-16 11:07:53	5m 41s	amazing_mclean	OK	8d4e1092eb4f008f5493977b3a06be42	bf4af43b-bf0c-4bfb-9772-ab32ad3ff522	nextflow run main.nf
+2026-09-16 11:21:14	1m 41s	infallible_ptolemy	OK	8d4e1092eb4f008f5493977b3a06be42	092a3398-0856-4ad3-88bb-afe35cd14e5a	nextflow run main.nf
+2026-09-16 11:25:47	2m 42s	angry_koch	OK	e8b788d6b89ec72fbfaef41c9be08897	a1096e99-5806-4f00-8842-51722d6e97e0	nextflow run main.nf
+2026-09-16 11:42:53	5m 37s	berserk_sax	OK	30e0cab39f87fa085306f37c722e3cc2	a1096e99-5806-4f00-8842-51722d6e97e0	nextflow run main.nf -resume
+2026-09-16 14:53:13	9m 6s	lethal_venter	OK	9aa460e8123bc559431b6652681763ff	a1096e99-5806-4f00-8842-51722d6e97e0	nextflow run main.nf -resume
+2026-09-16 15:10:58	2m 41s	big_carlsson	OK	4dc0b7f4010f650b32b63dea1af39632	a1096e99-5806-4f00-8842-51722d6e97e0	nextflow run main.nf -resume

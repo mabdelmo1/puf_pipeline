@@ -1,0 +1,20 @@
+======================================
+PUF Pipeline - Homology Summary
+Node: il1231
+Input FASTA: multi_protein_test.fasta
+DIAMOND results: diamond_results.tsv
+======================================
+PUF Pipeline - Homology Summary
+===============================
+Input FASTA: multi_protein_test.fasta
+DIAMOND results: diamond_results.tsv
+Output: homology_summary.tsv
+Proteins in FASTA: 3
+DIAMOND hits parsed: 18
+Protein summaries created: 3
+Proteins with homology: 2
+Proteins without reported homology: 1
+Homology summary complete.
+======================================
+Homology summary complete
+======================================

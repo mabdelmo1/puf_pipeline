@@ -1,0 +1,26 @@
+======================================
+PUF Pipeline - InterProScan
+Node: ber0724
+InterProScan version: 5.78-109.0
+Threads: 8
+Input: multi_protein_test.fasta
+======================================
+16/09/2026 14:58:02:291 Welcome to InterProScan-5.78-109.0
+16/09/2026 14:58:02:291 Running InterProScan v5 in STANDALONE mode... on Linux
+16/09/2026 14:58:05:958 RunID: ber0724_20260916_145805647_9i53
+16/09/2026 14:58:14:009 Loading file /nfs/home/mabdelmo/puf_pipeline/work/09/bc3a51227cbcc8b8aad04338f86ab7/multi_protein_test.fasta
+16/09/2026 14:58:14:010 Running the following analyses:
+[AntiFam-8.0,CDD-3.21,Coils-2.2.1,FunFam-4.3.0,Gene3D-4.3.0,Hamap-2026_01,MobiDBLite-4.0,NCBIfam-19.0,PANTHER-19.0,Pfam-38.2,PIRSF-3.10,PIRSR-2025_05,PRINTS-42.0,ProSitePatterns-2026_01,ProSiteProfiles-2026_01,SFLD-4,SMART-9.0,SUPERFAMILY-1.75]
+Available matches will be retrieved from the pre-calculated match lookup service.
+
+Matches for any sequences that are not represented in the lookup service will be calculated locally.
+16/09/2026 14:59:08:533 25% completed
+16/09/2026 15:00:00:187 50% completed
+16/09/2026 15:01:00:070 75% completed
+16/09/2026 15:01:25:035 90% completed
+16/09/2026 15:01:48:919 100% done:  InterProScan analyses completed 
+
+2026-09-16 15:01:49,427 [main] [uk.ac.ebi.interpro.scan.jms.master.AbstractMaster:259] WARN - Master process unable to delete temporary directory /nfs/home/mabdelmo/puf_pipeline/work/09/bc3a51227cbcc8b8aad04338f86ab7/interpro_temp/ber0724_20260916_145805647_9i53
+======================================
+InterProScan complete
+======================================
