@@ -1,0 +1,37 @@
+# Nextflow runtime/cache
+.nextflow/
+.nextflow.log*
+work/
+
+# Results and logs
+results/
+logs/
+reports/
+
+# Dashboard bundle archive
+puf_dashboard_bundle.zip
+
+# Python cache
+__pycache__/
+*.pyc
+src/__pycache__/
+
+# Large local data / software
+databases/
+embeddings/
+software/
+
+# Credentials / secrets
+.env
+*.token
+*.key
+*.pem
+tw-agent
+seqera_agent_work/
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db

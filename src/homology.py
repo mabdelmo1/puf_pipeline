@@ -11,7 +11,14 @@ class HomologyHit:
     query_id: str
     subject_id: str
     percent_identity: float
+
+    alignment_length: int | None
+    query_length: int | None
+    subject_length: int | None
+
     query_coverage: float
+    subject_coverage: float | None
+
     evalue: float
     bit_score: float
     subject_title: str
@@ -29,7 +36,11 @@ class HomologySummary:
 
     best_subject_id: str | None
     best_percent_identity: float | None
+
+    best_alignment_length: int | None
     best_query_coverage: float | None
+    best_subject_coverage: float | None
+
     best_evalue: float | None
     best_bit_score: float | None
     best_subject_title: str | None
@@ -44,16 +55,9 @@ def calculate_query_coverage(
     Calculate percentage of the query sequence covered
     by one DIAMOND alignment.
 
-    Coverage is based on the aligned query coordinates:
+    Formula:
 
         aligned query span / full query length * 100
-
-    Example:
-        qstart = 1
-        qend   = 99
-        qlen   = 100
-
-        coverage = 99%
     """
 
     qstart = int(qstart)
@@ -71,6 +75,40 @@ def calculate_query_coverage(
 
     coverage = (
         aligned_span / qlen
+    ) * 100.0
+
+    return coverage
+
+
+def calculate_subject_coverage(
+    sstart,
+    send,
+    slen,
+):
+    """
+    Calculate percentage of the subject sequence covered
+    by one DIAMOND alignment.
+
+    Formula:
+
+        aligned subject span / full subject length * 100
+    """
+
+    sstart = int(sstart)
+    send = int(send)
+    slen = int(slen)
+
+    if slen <= 0:
+        raise ValueError(
+            f"Subject length must be > 0, found {slen}"
+        )
+
+    aligned_span = (
+        abs(send - sstart) + 1
+    )
+
+    coverage = (
+        aligned_span / slen
     ) * 100.0
 
     return coverage
@@ -97,7 +135,7 @@ def parse_diamond_results(
         stitle
 
     --------------------------------------------------
-    Extended 13-column CAMPI format
+    Extended 13-column format
     --------------------------------------------------
 
         qseqid
@@ -114,8 +152,9 @@ def parse_diamond_results(
         bitscore
         stitle
 
-    For the 13-column format, query coverage is
-    calculated from qstart, qend, and qlen.
+    For the 13-column format, both query coverage and
+    subject coverage are calculated from alignment
+    coordinates and full sequence lengths.
     """
 
     result_path = Path(
@@ -154,18 +193,28 @@ def parse_diamond_results(
 
                 query_id = fields[0]
                 subject_id = fields[1]
+
                 percent_identity = float(
                     fields[2]
                 )
+
                 query_coverage = float(
                     fields[3]
                 )
+
+                alignment_length = None
+                query_length = None
+                subject_length = None
+                subject_coverage = None
+
                 evalue = float(
                     fields[4]
                 )
+
                 bit_score = float(
                     fields[5]
                 )
+
                 subject_title = fields[6]
 
             # ---------------------------------
@@ -181,15 +230,37 @@ def parse_diamond_results(
                     fields[2]
                 )
 
-                qlen = fields[4]
+                alignment_length = int(
+                    fields[3]
+                )
+
+                query_length = int(
+                    fields[4]
+                )
+
+                subject_length = int(
+                    fields[5]
+                )
+
                 qstart = fields[6]
                 qend = fields[7]
+
+                sstart = fields[8]
+                send = fields[9]
 
                 query_coverage = (
                     calculate_query_coverage(
                         qstart,
                         qend,
-                        qlen,
+                        query_length,
+                    )
+                )
+
+                subject_coverage = (
+                    calculate_subject_coverage(
+                        sstart,
+                        send,
+                        subject_length,
                     )
                 )
 
@@ -214,7 +285,11 @@ def parse_diamond_results(
                 query_id=query_id,
                 subject_id=subject_id,
                 percent_identity=percent_identity,
+                alignment_length=alignment_length,
+                query_length=query_length,
+                subject_length=subject_length,
                 query_coverage=query_coverage,
+                subject_coverage=subject_coverage,
                 evalue=evalue,
                 bit_score=bit_score,
                 subject_title=subject_title,
@@ -267,15 +342,28 @@ def summarize_homology(
         query_id=best_hit.query_id,
         has_homology=True,
         number_of_hits=len(hits),
+
         best_subject_id=best_hit.subject_id,
+
         best_percent_identity=(
             best_hit.percent_identity
         ),
+
+        best_alignment_length=(
+            best_hit.alignment_length
+        ),
+
         best_query_coverage=(
             best_hit.query_coverage
         ),
+
+        best_subject_coverage=(
+            best_hit.subject_coverage
+        ),
+
         best_evalue=best_hit.evalue,
         best_bit_score=best_hit.bit_score,
+
         best_subject_title=(
             best_hit.subject_title
         ),
@@ -379,7 +467,9 @@ def create_complete_homology_summaries(
                 number_of_hits=0,
                 best_subject_id=None,
                 best_percent_identity=None,
+                best_alignment_length=None,
                 best_query_coverage=None,
+                best_subject_coverage=None,
                 best_evalue=None,
                 best_bit_score=None,
                 best_subject_title=None,
@@ -414,7 +504,9 @@ def write_homology_summary(
         "number_of_hits",
         "best_subject_id",
         "best_percent_identity",
+        "best_alignment_length",
         "best_query_coverage",
+        "best_subject_coverage",
         "best_evalue",
         "best_bit_score",
         "best_subject_title",
@@ -433,18 +525,22 @@ def write_homology_summary(
 
             row = [
                 summary.query_id,
+
                 str(
                     summary.has_homology
                 ),
+
                 str(
                     summary.number_of_hits
                 ),
+
                 (
                     summary.best_subject_id
                     if summary.best_subject_id
                     is not None
                     else "NA"
                 ),
+
                 (
                     str(
                         summary.best_percent_identity
@@ -453,6 +549,16 @@ def write_homology_summary(
                     is not None
                     else "NA"
                 ),
+
+                (
+                    str(
+                        summary.best_alignment_length
+                    )
+                    if summary.best_alignment_length
+                    is not None
+                    else "NA"
+                ),
+
                 (
                     str(
                         summary.best_query_coverage
@@ -461,6 +567,16 @@ def write_homology_summary(
                     is not None
                     else "NA"
                 ),
+
+                (
+                    str(
+                        summary.best_subject_coverage
+                    )
+                    if summary.best_subject_coverage
+                    is not None
+                    else "NA"
+                ),
+
                 (
                     str(
                         summary.best_evalue
@@ -469,6 +585,7 @@ def write_homology_summary(
                     is not None
                     else "NA"
                 ),
+
                 (
                     str(
                         summary.best_bit_score
@@ -477,6 +594,7 @@ def write_homology_summary(
                     is not None
                     else "NA"
                 ),
+
                 (
                     summary.best_subject_title
                     if summary.best_subject_title
